@@ -39,7 +39,7 @@
     "@navikt/ds-tokens": "^8.23.1",
     "@navikt/esyfo-logger": "0.4.0",
     "@navikt/fnrvalidator": "^2.2.1",
-    "@navikt/lumi-survey": "^2.5.0",
+    "@navikt/lumi-survey": "^2.5.1",
     "@navikt/nav-dekoratoren-moduler": "^4.6.1",
     "@navikt/next-logger": "^5.0.2",
     "@navikt/oasis": "^4.2.2",
