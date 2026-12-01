@@ -149,8 +149,8 @@ importers:
         specifier: ^9.3.1
         version: 9.3.1(@types/react@19.3.0)(react@19.3.1)(redux@5.0.1)
       remeda:
-        specifier: ^2.58.0
-        version: 2.58.0
+        specifier: ^2.62.3
+        version: 2.62.3
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
@@ -3728,8 +3728,8 @@ packages:
   redux@5.0.1:
     resolution: {integrity: sha512-M9/ELqF6fy8FwmkpnF0S3YKOqMyoWJ4+CS5Efg2ct3oY9daQvd/Pc71FpGZsVsbl3Cpb+IIcjBDUnnyBdQbq4w==}
 
-  remeda@2.58.0:
-    resolution: {integrity: sha512-uCy/WL+c+IF/oAb+sjgZ4Y7XPsW58wP8EWiYpIcqWQZBnNEcb8RnLh9PHsERA97ONpkebGw4S6qNcOtFQ+HG7A==}
+  remeda@2.62.3:
+    resolution: {integrity: sha512-7rebeLjgp2yBshmygFQ8OvXl1y9vL7iFdY/8yjjQod/8eRMnik/drFDAlcjKRS8uIGJmRzIBRC0j2ZWygct2jg==}
     engines: {node: '>=18.0.0'}
 
   remedial@1.0.8:
@@ -7692,7 +7692,7 @@ snapshots:
 
   redux@5.0.1: {}
 
-  remeda@2.58.0: {}
+  remeda@2.62.3: {}
 
   remedial@1.0.8: {}
 
