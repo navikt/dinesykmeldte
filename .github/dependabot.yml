@@ -33,6 +33,9 @@ updates:
     open-pull-requests-limit: 20
     registries: "*"
     ignore:
+      # Typene følger Node-versjonen i repoet. Oppgrader major sammen med Node.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
       - dependency-name: "eslint"
         versions: ["9.x"]
     groups:
