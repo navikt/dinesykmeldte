@@ -56,7 +56,7 @@
     "graphql-tag": "^2.12.7",
     "html-react-parser": "^6.1.10",
     "jose": "^6.2.18",
-    "jsdom": "^30.1.3",
+    "jsdom": "^31.0.1",
     "next": "16.4.6",
     "next-logger": "5.0.2",
     "nextleton": "^0.6.1",
@@ -85,12 +85,12 @@
     "@parcel/watcher": "^2.6.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.8",
+    "@testing-library/user-event": "^14.6.14",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/ua-parser-js": "^0.7.39",
-    "@vitejs/plugin-react": "^6.2.1",
+    "@vitejs/plugin-react": "^6.3.1",
     "concurrently": "^10.0.7",
     "dotenv": "^18.0.10",
     "lefthook": "^2.2.4",
@@ -100,7 +100,7 @@
     "tailwindcss": "^4.3.5",
     "typescript": "7.0.2",
     "vite": "^8.4.0",
-    "vitest": "^5.1.0",
+    "vitest": "^5.1.2",
     "vitest-dom": "^0.1.1"
   }
 }
