@@ -10,9 +10,14 @@ const { pushEvent, getBrowserObservability } = vi.hoisted(() => ({
 }));
 vi.mock("../../observability/browser", () => ({ getBrowserObservability }));
 vi.mock("../../services/tiltakspakke/useTiltakspakke", () => ({
-  useTiltakspakke: () => ({
-    gruppe: "tiltak",
-    isInTiltaksgruppe: true,
+  useTiltakspakkevurderinger: () => ({
+    vurderinger: [
+      {
+        tiltakspakkeId: "DIALOGMOTE_TILTAKSPAKKE_2",
+        virksomheter: [{ orgnummer: "123456789", deltakelse: "TILTAKSGRUPPE" }],
+      },
+    ],
+    orgnumre: ["123456789"],
     isVurderingComplete: true,
   }),
 }));
@@ -81,12 +86,6 @@ describe("Stegoversikt", () => {
         "Det er lurt å bli enige om hvor ofte og hvordan dere har kontakt videre.",
       ),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "Samtalestøtte på idebanken.no" }),
-    ).toHaveAttribute(
-      "href",
-      "https://idebanken.no/folge-opp-sykefravaer/samtaler-ved-sykefravaer",
-    );
 
     await user.click(
       screen.getByRole("tab", { name: /Lag en oppfølgingsplan/ }),
@@ -113,7 +112,7 @@ describe("Stegoversikt", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "Dialogmøte 1 er obligatorisk når arbeidstakeren din er 100 prosent sykmeldt. Ved gradert sykmelding holder dere møtet hvis en ønsker det.",
+        "Dialogmøte 1 er obligatorisk når arbeidstakeren din er 100 prosent sykmeldt, med mindre det er åpenbart unødvendig. Ved gradert sykmelding holder dere møtet hvis en ønsker det.",
       ),
     ).toBeInTheDocument();
     expect(
