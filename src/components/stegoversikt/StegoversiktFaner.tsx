@@ -27,13 +27,6 @@ const STEGOVERSIKT_STEG: readonly Steg[] = [
     ],
     hvorfor:
       "Vi vet at jo lenger et sykefravær varer, desto vanskeligere er det å komme tilbake. Tidlig og jevnlig kontakt kan bidra til at fraværet ikke blir lenger enn nødvendig. Det viser at du bryr deg.",
-    lenker: [
-      {
-        lenke: "samtalestotte",
-        href: "https://idebanken.no/folge-opp-sykefravaer/samtaler-ved-sykefravaer",
-        tekst: "Samtalestøtte på idebanken.no",
-      },
-    ],
   },
   {
     fane: "oppfolgingsplan",
@@ -62,7 +55,6 @@ const STEGOVERSIKT_STEG: readonly Steg[] = [
     ],
     hvorfor:
       "En skriftlig plan laget av begge er lettere å følge opp enn en muntlig avtale. Dere vet da helt konkret hva dere ønsker å få til og det blir enklere å justere underveis.",
-    lenker: [],
   },
   {
     fane: "dialogmote_1",
@@ -78,7 +70,7 @@ const STEGOVERSIKT_STEG: readonly Steg[] = [
       {
         type: "liste",
         punkter: [
-          "Dialogmøte 1 er obligatorisk når arbeidstakeren din er 100 prosent sykmeldt. Ved gradert sykmelding holder dere møtet hvis en ønsker det.",
+          "Dialogmøte 1 er obligatorisk når arbeidstakeren din er 100 prosent sykmeldt, med mindre det er åpenbart unødvendig. Ved gradert sykmelding holder dere møtet hvis en ønsker det.",
           "Har noe endret seg og er det nye tilretteleggingsmuligheter?",
           "Arbeidstakeren din velger om den som sykmelder skal være med. Nav er som hovedregel ikke med i dette møtet.",
           "Husk å dokumentere endringene dere gjør og hvem som deltok i møtet.",
@@ -92,7 +84,6 @@ const STEGOVERSIKT_STEG: readonly Steg[] = [
     ],
     hvorfor:
       "Dialogmøte 1 er en anledning til å snakke om hvordan tilretteleggingen fungerer i praksis, og hva som eventuelt må endres for at den som er sykmeldt skal komme tilbake igjen i jobb (helt eller delvis).",
-    lenker: [],
   },
 ];
 
