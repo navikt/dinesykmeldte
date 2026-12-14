@@ -69,8 +69,8 @@ importers:
         specifier: ^2.2.1
         version: 2.2.1
       '@navikt/lumi-survey':
-        specifier: ^2.6.0
-        version: 2.6.0(@navikt/ds-css@8.23.2)(@navikt/ds-react@8.23.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^2.7.0
+        version: 2.7.0(@navikt/ds-css@8.23.2)(@navikt/ds-react@8.23.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@navikt/nav-dekoratoren-moduler':
         specifier: ^4.6.1
         version: 4.6.1(html-react-parser@6.1.12(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)
@@ -1293,8 +1293,8 @@ packages:
   '@navikt/fnrvalidator@2.2.1':
     resolution: {integrity: sha512-R6x3MBFC0E/B7oTs+P2jAP+ym7+d6cwSpDsLeMja9IwPpJq3HV/OClFBVWm9fJZPmXfumKRMGy6gqsQPj90ftg==, tarball: https://npm.pkg.github.com/download/@navikt/fnrvalidator/2.2.1/37ed0feb23a7525139ad5512684ff6b0977112c6}
 
-  '@navikt/lumi-survey@2.6.0':
-    resolution: {integrity: sha512-47rfHwianmeaPjgEZEXK1zvI39ufFcFcIZiNVscsnibjjzEFvVy0KBPhf0OfhyxMQF24SuOSlNlj2fKq4odubQ==, tarball: https://npm.pkg.github.com/download/@navikt/lumi-survey/2.6.0/8586c80e14ee292cf7d53854fd59e0deee89ef02}
+  '@navikt/lumi-survey@2.7.0':
+    resolution: {integrity: sha512-Yu6t8auVWp6vmz4D/HVSYUMvsu2I42CsfiG6VNFIMzTTYDTGoXHL72c7NW5iTC+zi4EUAOIv+jMX5Sva07Lksw==, tarball: https://npm.pkg.github.com/download/@navikt/lumi-survey/2.7.0/48ffaa12a2bdf85cb1be57ac99f1e7dbfb11a95a}
     peerDependencies:
       '@navikt/ds-css': '>=8'
       '@navikt/ds-react': '>=8'
@@ -5454,7 +5454,7 @@ snapshots:
 
   '@navikt/fnrvalidator@2.2.1': {}
 
-  '@navikt/lumi-survey@2.6.0(@navikt/ds-css@8.23.2)(@navikt/ds-react@8.23.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@navikt/lumi-survey@2.7.0(@navikt/ds-css@8.23.2)(@navikt/ds-react@8.23.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@navikt/aksel-icons': 8.23.2
       '@navikt/ds-css': 8.23.2
