@@ -10,7 +10,9 @@ import { logger } from "@navikt/next-logger";
 import { GraphQLError } from "graphql";
 import { Observable } from "rxjs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { errorLink } from "./apollo";
+import metadataSlice from "../state/metadataSlice";
+import { browserEnv } from "../utils/env";
+import { errorLink, versionDiffLink } from "./apollo";
 
 describe("errorLink", () => {
   const client = new ApolloClient({
@@ -185,5 +187,72 @@ describe("errorLink", () => {
       },
       "GraphQL network request failed",
     );
+  });
+});
+
+describe("versionDiffLink", () => {
+  const client = new ApolloClient({
+    cache: new InMemoryCache(),
+    link: ApolloLink.empty(),
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  async function runWithVersionHeader(version: string | null) {
+    const { store } = await import("../state/store");
+    const dispatchSpy = vi
+      .spyOn(store, "dispatch")
+      .mockImplementation((action) => action);
+
+    const responseLink = new ApolloLink(
+      (operation) =>
+        new Observable((observer) => {
+          operation.setContext({
+            response: new Response(null, {
+              headers: version == null ? {} : { "x-server-version": version },
+            }),
+          });
+          observer.next({ data: { __typename: "Query" } });
+          observer.complete();
+        }),
+    );
+
+    await new Promise<void>((resolve) => {
+      execute(
+        versionDiffLink.concat(responseLink),
+        {
+          query: gql`
+          query TestQuery {
+            __typename
+          }
+        `,
+        },
+        { client },
+      ).subscribe({ complete: () => resolve() });
+    });
+
+    return dispatchSpy;
+  }
+
+  it("marks the app as stale when the server runs another version", async () => {
+    const dispatchSpy = await runWithVersionHeader(
+      `${browserEnv.version}-newer`,
+    );
+
+    expect(dispatchSpy).toHaveBeenCalledWith(metadataSlice.actions.setStale());
+  });
+
+  it("does nothing when the server runs the same version", async () => {
+    const dispatchSpy = await runWithVersionHeader(browserEnv.version);
+
+    expect(dispatchSpy).not.toHaveBeenCalled();
+  });
+
+  it("does nothing when the response has no version header", async () => {
+    const dispatchSpy = await runWithVersionHeader(null);
+
+    expect(dispatchSpy).not.toHaveBeenCalled();
   });
 });
