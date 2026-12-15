@@ -45,7 +45,7 @@ spec:
           namespace: team-esyfo
         - application: flaggskipet
         - application: nav-dekoratoren
-          namespace: personbruker
+          namespace: navno
   liveness:
     path: /arbeidsgiver/sykmeldte/api/internal/is_alive
   readiness:
