@@ -8,6 +8,7 @@ import {
 } from "../../../auth/withAuthenticatedApiRoute";
 import type { ResolverContextType } from "../../../graphql/resolvers/resolverTypes";
 import schema from "../../../graphql/schema";
+import { versionHeaderPlugin } from "../../../graphql/versionHeaderPlugin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,6 +17,7 @@ type GraphqlRouteContext = RouteContext<"/api/graphql">;
 const server = new ApolloServer<ResolverContextType>({
   schema,
   logger,
+  plugins: [versionHeaderPlugin],
 });
 
 const handler = startServerAndCreateNextHandler<Request, ResolverContextType>(

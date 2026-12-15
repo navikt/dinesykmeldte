@@ -4,9 +4,9 @@ import {
   createAppRouterResolverContextType,
   withAuthenticatedApiRoute,
 } from "../../../auth/withAuthenticatedApiRoute";
-import { createSsrApolloClient } from "../../../graphql/prefetching";
 import { MarkHendelseResolvedDocument } from "../../../graphql/queries/graphql.generated";
 import { isServerLogged } from "../../../graphql/resolvers/withBackendFailure";
+import { createSsrApolloClient } from "../../../graphql/serverApolloClient";
 import {
   logRequestRejected,
   logServerFailure,

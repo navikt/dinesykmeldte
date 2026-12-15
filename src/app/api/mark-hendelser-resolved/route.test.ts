@@ -41,9 +41,11 @@ vi.mock("../../../utils/env", () => ({
     DINE_SYKMELDTE_BACKEND_URL: "https://backend.invalid",
   }),
 }));
-vi.mock("../../../graphql/prefetching", async (importOriginal) => {
+vi.mock("../../../graphql/serverApolloClient", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("../../../graphql/prefetching")>();
+    await importOriginal<
+      typeof import("../../../graphql/serverApolloClient")
+    >();
   return {
     ...actual,
     createSsrApolloClient: (request: Request) => {

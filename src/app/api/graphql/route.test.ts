@@ -11,6 +11,7 @@ vi.mock("@navikt/oasis", () => ({
 }));
 vi.mock("../../../utils/env", () => ({
   isLocalOrDemo: false,
+  browserEnv: { version: "test-version" },
   getServerEnv: () => ({
     DINE_SYKMELDTE_BACKEND_SCOPE: "test-scope",
     DINE_SYKMELDTE_BACKEND_URL: "https://backend.invalid",
@@ -43,6 +44,7 @@ describe("POST /api/graphql through the Next handler", () => {
     const response = await postMineSykmeldte();
 
     expect(response.status).toBe(200);
+    expect(response.headers.get("x-server-version")).toBe("test-version");
     expect(await response.json()).toEqual({ data: { mineSykmeldte: [] } });
   });
 

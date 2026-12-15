@@ -11,7 +11,6 @@ import { ErrorLink } from "@apollo/client/link/error";
 import { RetryLink } from "@apollo/client/link/retry";
 import { logger } from "@navikt/next-logger";
 import { map } from "rxjs";
-import type { PrefetchResults } from "../shared/types";
 import metadataSlice from "../state/metadataSlice";
 import { store } from "../state/store";
 import { browserEnv } from "../utils/env";
@@ -27,23 +26,18 @@ export const cacheConfig: Pick<
   },
 };
 
-const versionDiffLink = new ApolloLink((operation, forward) => {
+export const versionDiffLink = new ApolloLink((operation, forward) => {
   return forward(operation).pipe(
     map((response) => {
-      const { version, stale } = store.getState().metadata;
-      const context = operation.getContext();
-      const responseVersion = context.response.headers.get("x-version");
+      const serverVersion = operation
+        .getContext()
+        .response?.headers.get("x-server-version");
 
-      if (stale) {
-        return response;
-      }
-
-      if (version == null) {
-        store.dispatch(metadataSlice.actions.setVersion(responseVersion));
-        return response;
-      }
-
-      if (version !== responseVersion) {
+      if (
+        serverVersion &&
+        serverVersion !== browserEnv.version &&
+        !store.getState().metadata.stale
+      ) {
         store.dispatch(metadataSlice.actions.setStale());
       }
 
@@ -52,18 +46,11 @@ const versionDiffLink = new ApolloLink((operation, forward) => {
   );
 });
 
-export function createClientApolloClient(
-  pageProps: Partial<PrefetchResults>,
-): ApolloClient {
-  const cache = new InMemoryCache(cacheConfig);
-  if (pageProps.apolloCache) {
-    cache.restore(pageProps.apolloCache);
-  }
-
+export function createClientApolloClient(): ApolloClient {
   const httpLink = new HttpLink({
     uri: `${browserEnv.publicPath ?? ""}/api/graphql`,
     headers: {
-      "x-client-version": pageProps.version ?? "unknown",
+      "x-client-version": browserEnv.version,
     },
   });
 
@@ -72,7 +59,7 @@ export function createClientApolloClient(
     defaultOptions: {
       watchQuery: { notifyOnNetworkStatusChange: false },
     },
-    cache,
+    cache: new InMemoryCache(cacheConfig),
     link: ApolloLink.from([
       errorLink,
       new RetryLink({

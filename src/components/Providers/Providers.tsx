@@ -18,7 +18,7 @@ configureLogger({
 });
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
-  const [apolloClient] = useState(() => createClientApolloClient({}));
+  const [apolloClient] = useState(() => createClientApolloClient());
   const queryClient = createQueryClient();
 
   useHandleDecoratorClicks();
