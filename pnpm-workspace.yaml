@@ -12,8 +12,18 @@ blockExoticSubdeps: true
 overrides:
   "@graphql-tools/utils@<12.0.2": 12.1.0
   brace-expansion: 5.0.12
-  immutable: 3.8.3
   js-cookie: 3.0.6
   lodash: 4.18.1
   protobufjs: 8.2.0
   shell-quote: 1.12.0
+
+# GitHub Packages omits optional peer metadata for @nais/apm 0.7.5.
+# Restore the upstream declaration for the routers this Next.js app does not use.
+# https://github.com/nais/apm/blob/apm-v0.7.5/package.json#L71-L76
+packageExtensions:
+  "@nais/apm@0.7.5":
+    peerDependenciesMeta:
+      react-router:
+        optional: true
+      react-router-dom:
+        optional: true
