@@ -45,7 +45,7 @@
     "@navikt/oasis": "^4.2.3",
     "@reduxjs/toolkit": "^2.16.0",
     "@tanstack/react-query": "^5.108.7",
-    "@tanstack/react-query-devtools": "^5.108.4",
+    "@tanstack/react-query-devtools": "^5.108.7",
     "@testing-library/dom": "^10.4.2",
     "autoprefixer": "^10.7.1",
     "clsx": "^2.1.1",
