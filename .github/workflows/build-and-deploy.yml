@@ -24,5 +24,5 @@ jobs:
     with:
       app: dinesykmeldte
       base-path: /arbeidsgiver/sykmeldte
-      node-version: 24.x
+      node-version: "26"
       enable-next-deployment-id: false
