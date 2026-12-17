@@ -22,7 +22,7 @@
     "prepare": "lefthook install --reset-hooks-path"
   },
   "dependencies": {
-    "@apollo/client": "4.3.10",
+    "@apollo/client": "4.3.11",
     "@apollo/server": "^6.0.0",
     "@as-integrations/next": "^4.1.0",
     "@grafana/faro-react": "2.16.0",
