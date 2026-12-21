@@ -7,6 +7,6 @@
   "command": "",
   "network": [],
   "instructions": "- Avhengighetene er allerede installert i `node_modules`. Ikke kjør\n  `pnpm install`.\n- Generer rutetypene til Next.js med `node_modules/.bin/next typegen`.\n- Kjør `node_modules/.bin/tsc --noEmit`, `node_modules/.bin/biome lint .`\n  og `node_modules/.bin/vitest run`. `next build` krever miljøvariabler og\n  kjøres av CI.",
-  "ref": "67c44a0c8debc9163fbad45a56508cf8e71f46a4",
+  "ref": "c075eb9caea13232eeae5088117743b18edfed99",
   "profile": "next"
 }
